@@ -8,6 +8,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" sizes="64x64" href="images/assets/favicon.png">
+<link rel="apple-touch-icon" href="images/assets/logo-mark.png">
+<meta name="theme-color" content="#0a3f45">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -16,29 +20,7 @@
 
 <header class="top">
   <div class="wrap bar">
-    <a class="brand" href="#home" aria-label="Multi Culture Travel World home">
-      <span class="mark" aria-hidden="true">
-        <svg viewBox="0 0 44 44" width="44" height="44" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="mctBgH" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#147a84"/>
-              <stop offset="100%" stop-color="#08353b"/>
-            </linearGradient>
-            <linearGradient id="mctGoldH" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stop-color="#f6c453"/>
-              <stop offset="100%" stop-color="#e8762b"/>
-            </linearGradient>
-          </defs>
-          <rect x="1" y="1" width="42" height="42" rx="12" fill="url(#mctBgH)" stroke="url(#mctGoldH)" stroke-width="1.6"/>
-          <circle cx="22" cy="23" r="13.5" fill="none" stroke="#ffffff" stroke-opacity=".14" stroke-width="1"/>
-          <ellipse cx="22" cy="23" rx="6.5" ry="13.5" fill="none" stroke="#ffffff" stroke-opacity=".12" stroke-width="1"/>
-          <path d="M9.5 13.5Q21.5 6 33.5 10.5" fill="none" stroke="url(#mctGoldH)" stroke-width="2" stroke-linecap="round"/>
-          <path d="M31.5 7.8l5 2.7-4.2 3.1.8-2.7z" fill="#f6c453"/>
-          <path d="M11 32.5V17l11 9.8L33 17v15.5" fill="none" stroke="#ffffff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-      </span>
-      <span class="brand-t"><strong>MCT World</strong><small>Multi Culture Travel World</small></span>
-    </a>
+    <a class="brand" href="#home" aria-label="Multi Culture Travel World home"><img class="logo logo-light" src="images/assets/logo-horizontal.png" width="1580" height="272" alt="Multi Culture Travel World"><img class="logo logo-dark" src="images/assets/logo-horizontal-white.png" width="1580" height="272" alt="" aria-hidden="true"></a>
     <nav class="nav" aria-label="Main">
       <a href="#services">Services</a>
       <a href="#packages">Packages</a>
@@ -76,7 +58,7 @@
     <div class="hero-art" aria-hidden="true">
       <div class="orb"></div>
       <div class="ticket">
-        <div class="t-top"><span>BOARDING PASS</span><span>YYC ✈</span></div>
+        <div class="t-top"><span class="t-brand"><img src="images/assets/logo-mark.png" width="298" height="298" alt="">BOARDING PASS</span><span>YYC ✈</span></div>
         <div class="t-route"><b>CALGARY</b><i>— — — ✈ — — —</i><b>ANYWHERE</b></div>
         <div class="t-bot"><span>Flights</span><span>Umrah &amp; Hajj</span><span>Yatra</span><span>Cruises</span></div>
       </div>
@@ -108,26 +90,51 @@
   </div>
 </section>
 
+<!-- GENERAL ENQUIRY -->
+<section class="sec alt" id="general-enquiry">
+  <div class="wrap">
+    <form class="card form" id="enquiry" action="mailto:shivani@mctworld.ca?cc=nidhi@mctworld.ca&amp;subject=General%20Travel%20Enquiry" method="post" enctype="text/plain">
+      <h3>General Enquiry</h3>
+      <p class="muted">For packages, Umrah/Hajj, Gurudwara tours, and general travel enquiries.</p>
+      <div class="fields f2">
+        <label>Passenger Name*<input name="name" required></label>
+        <label>Number of Passengers*<input type="number" name="passengers" min="1" required></label>
+        <label>Travelling From*<input name="from" required list="airports"></label>
+        <label>Travelling To*<input name="to" required list="airports"></label>
+        <label>Travel Dates — From*<input type="date" name="date_from" required></label>
+        <label>Travel Dates — To*<input type="date" name="date_to" required></label>
+        <fieldset class="yn"><legend>Passenger Below 12?</legend>
+          <input type="radio" name="below12" id="b-no" value="No" checked><label for="b-no">No</label>
+          <input type="radio" name="below12" id="b-yes" value="Yes"><label for="b-yes">Yes</label>
+        </fieldset>
+        <label>Phone Number*<input type="tel" name="phone" required inputmode="numeric" pattern="[0-9+()\-\s]{7,20}" placeholder="403-590-3700"></label>
+        <label class="full">Email*<input type="email" name="email" required></label>
+      </div>
+      <div class="form-foot"><span></span><button class="btn btn-primary" type="submit">Submit Enquiry</button></div>
+    </form>
+  </div>
+</section>
+
 <!-- SERVICES -->
-<section class="sec alt" id="services">
+<section class="sec" id="services">
   <div class="wrap">
     <div class="head"><h2>Our Services</h2></div>
     <div class="grid cols4">
-      <article class="card svc"><span class="ico">✈</span><h3>Flight Booking</h3><p>Cheapest fares to India, Pakistan, Dubai, Mexico, Hawaii, Las Vegas, Europe &amp; beyond.</p></article>
-      <article class="card svc"><span class="ico">🏝</span><h3>Vacation Packages</h3><p>Curated holiday, family &amp; group packages.</p></article>
-      <article class="card svc"><span class="ico">🕋</span><h3>Umrah &amp; Hajj Packages</h3><p>Economy to 5-star options with hotel, visa &amp; transport.</p></article>
-      <article class="card svc"><span class="ico">🙏</span><h3>Gurudwara Panja Sahib Tours</h3><p>Guided Sikh pilgrimage tours.</p></article>
-      <article class="card svc"><span class="ico">🚢</span><h3>Cruise Bookings</h3><p>Cruise reservations for every budget.</p></article>
-      <article class="card svc"><span class="ico">🏨</span><h3>Hotel Reservations</h3><p>Hotel bookings matched to destination and budget.</p></article>
-      <article class="card svc"><span class="ico">🛂</span><h3>Visa Assistance</h3><p>Guidance and document support for visa applications.</p></article>
-      <article class="card svc"><span class="ico">🛡</span><h3>Travel, Visitor &amp; Super Visa Insurance</h3><p>Protection for medical emergencies, cancellations &amp; interruptions.</p></article>
-      <article class="card svc wide"><span class="ico">💸</span><h3>Western Union Money Transfer</h3><p>Fast, reliable money transfer services.</p></article>
+      <article class="card svc"><span class="ico" aria-hidden="true"><i class="fa-solid fa-plane"></i></span><h3>Flight Booking</h3><p>Cheapest fares to India, Pakistan, Dubai, Mexico, Hawaii, Las Vegas, Europe &amp; beyond.</p></article>
+      <article class="card svc"><span class="ico" aria-hidden="true"><i class="fa-solid fa-umbrella-beach"></i></span><h3>Vacation Packages</h3><p>Curated holiday, family &amp; group packages.</p></article>
+      <article class="card svc"><span class="ico" aria-hidden="true"><i class="fa-solid fa-kaaba"></i></span><h3>Umrah &amp; Hajj Packages</h3><p>Economy to 5-star options with hotel, visa &amp; transport.</p></article>
+      <article class="card svc"><span class="ico" aria-hidden="true"><i class="fa-solid fa-khanda"></i></span><h3>Gurudwara Panja Sahib Tours</h3><p>Guided Sikh pilgrimage tours.</p></article>
+      <article class="card svc"><span class="ico" aria-hidden="true"><i class="fa-solid fa-ship"></i></span><h3>Cruise Bookings</h3><p>Cruise reservations for every budget.</p></article>
+      <article class="card svc"><span class="ico" aria-hidden="true"><i class="fa-solid fa-hotel"></i></span><h3>Hotel Reservations</h3><p>Hotel bookings matched to destination and budget.</p></article>
+      <article class="card svc"><span class="ico" aria-hidden="true"><i class="fa-solid fa-passport"></i></span><h3>Visa Assistance</h3><p>Guidance and document support for visa applications.</p></article>
+      <article class="card svc"><span class="ico" aria-hidden="true"><i class="fa-solid fa-shield-heart"></i></span><h3>Travel, Visitor &amp; Super Visa Insurance</h3><p>Protection for medical emergencies, cancellations &amp; interruptions.</p></article>
+      <article class="card svc wide"><span class="ico" aria-hidden="true"><i class="fa-solid fa-money-bill-transfer"></i></span><h3>Western Union Money Transfer</h3><p>Fast, reliable money transfer services.</p></article>
     </div>
   </div>
 </section>
 
 <!-- PACKAGES -->
-<section class="sec" id="packages">
+<section class="sec alt" id="packages">
   <div class="wrap">
     <div class="head"><h2>Vacation Packages</h2></div>
     <div class="grid cols3">
@@ -162,7 +169,7 @@
 </section>
 
 <!-- BOOKING -->
-<section class="sec alt" id="book">
+<section class="sec" id="book">
   <div class="wrap">
     <div class="head"><h2>Send us your travel request</h2></div>
 
@@ -197,31 +204,11 @@
       <datalist id="airports"><option value="Calgary (YYC)"><option value="Toronto (YYZ)"><option value="Vancouver (YVR)"><option value="Delhi (DEL)"><option value="Amritsar (ATQ)"><option value="Mumbai (BOM)"><option value="Lahore (LHE)"><option value="Karachi (KHI)"><option value="Islamabad (ISB)"><option value="Dubai (DXB)"><option value="Jeddah (JED)"><option value="London (LHR)"></datalist>
     </form>
 
-    <!-- Option B -->
-    <form class="card form" id="enquiry" action="mailto:shivani@mctworld.ca?cc=nidhi@mctworld.ca&amp;subject=General%20Travel%20Enquiry" method="post" enctype="text/plain">
-      <h3>General Enquiry</h3>
-      <p class="muted">For packages, Umrah/Hajj, Gurudwara tours, and general travel enquiries.</p>
-      <div class="fields f2">
-        <label>Passenger Name*<input name="name" required></label>
-        <label>Number of Passengers*<input type="number" name="passengers" min="1" required></label>
-        <label>Travelling From*<input name="from" required list="airports"></label>
-        <label>Travelling To*<input name="to" required list="airports"></label>
-        <label>Travel Dates — From*<input type="date" name="date_from" required></label>
-        <label>Travel Dates — To*<input type="date" name="date_to" required></label>
-        <fieldset class="yn"><legend>Passenger Below 12?</legend>
-          <input type="radio" name="below12" id="b-no" value="No" checked><label for="b-no">No</label>
-          <input type="radio" name="below12" id="b-yes" value="Yes"><label for="b-yes">Yes</label>
-        </fieldset>
-        <label>Phone Number*<input type="tel" name="phone" required inputmode="numeric" pattern="[0-9+()\-\s]{7,20}" placeholder="403-590-3700"></label>
-        <label class="full">Email*<input type="email" name="email" required></label>
-      </div>
-      <div class="form-foot"><span></span><button class="btn btn-primary" type="submit">Submit Enquiry</button></div>
-    </form>
-  </div>
+    </div>
 </section>
 
 <!-- GALLERY -->
-<section class="sec" id="gallery">
+<section class="sec alt" id="gallery">
   <div class="wrap">
     <div class="head"><h2>Moments from Our Travelers</h2></div>
     <div class="gallery">
@@ -239,7 +226,7 @@
 </section>
 
 <!-- WHY -->
-<section class="sec alt" id="why">
+<section class="sec" id="why">
   <div class="wrap">
     <div class="head"><h2>One stop for tickets, visa and insurance</h2></div>
     <div class="grid cols4">
@@ -256,7 +243,7 @@
 </section>
 
 <!-- TESTIMONIALS -->
-<section class="sec" id="reviews">
+<section class="sec alt" id="reviews">
   <div class="wrap">
     <div class="head">
       <h2>What Our Clients Say</h2>
@@ -309,26 +296,7 @@
 <footer id="contact">
   <div class="wrap foot-grid">
     <div>
-      <a class="brand" href="#home" aria-label="Multi Culture Travel World home"><span class="mark" aria-hidden="true">
-        <svg viewBox="0 0 44 44" width="44" height="44" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="mctBgF" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#147a84"/>
-              <stop offset="100%" stop-color="#08353b"/>
-            </linearGradient>
-            <linearGradient id="mctGoldF" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stop-color="#f6c453"/>
-              <stop offset="100%" stop-color="#e8762b"/>
-            </linearGradient>
-          </defs>
-          <rect x="1" y="1" width="42" height="42" rx="12" fill="url(#mctBgF)" stroke="url(#mctGoldF)" stroke-width="1.6"/>
-          <circle cx="22" cy="23" r="13.5" fill="none" stroke="#ffffff" stroke-opacity=".14" stroke-width="1"/>
-          <ellipse cx="22" cy="23" rx="6.5" ry="13.5" fill="none" stroke="#ffffff" stroke-opacity=".12" stroke-width="1"/>
-          <path d="M9.5 13.5Q21.5 6 33.5 10.5" fill="none" stroke="url(#mctGoldF)" stroke-width="2" stroke-linecap="round"/>
-          <path d="M31.5 7.8l5 2.7-4.2 3.1.8-2.7z" fill="#f6c453"/>
-          <path d="M11 32.5V17l11 9.8L33 17v15.5" fill="none" stroke="#ffffff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-      </span><span class="brand-t"><strong>MCT World</strong><small>Multi Culture Travel World</small></span></a>
+      <a class="brand" href="#home" aria-label="Multi Culture Travel World home"><img class="logo" src="images/assets/logo-horizontal-white.png" width="1580" height="272" alt="Multi Culture Travel World"></a>
       <p class="fnote">Make sure to purchase your Travel Insurance, Super Visa, or Visitor to Canada Insurance with your tickets — lowest rates guaranteed. One stop for all your Visa and Ticketing.</p>
     </div>
     <div>
