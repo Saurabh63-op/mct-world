@@ -73,7 +73,7 @@
 </section>
 
 <!-- ABOUT -->
-<section class="sec" id="about">
+<!-- <section class="sec" id="about">
   <div class="wrap about">
     <div>
 
@@ -87,30 +87,60 @@
       <div><strong>100%</strong><span>Personalized Service</span></div>
     </div>
   </div>
+</section> -->
+
+<!-- BOOKING -->
+<section class="sec alt" id="book">
+  <div class="wrap">
+    <div class="head"><h2>Send us your travel request</h2></div>
+
+    <!-- Option A -->
+    <form class="card form flight" id="flight" action="mailto:shivani@mctworld.ca?cc=nidhi@mctworld.ca&amp;subject=Flight%20Search%20Request" method="post" enctype="text/plain">
+      <h3>Quick Flight Search Request</h3>
+      <div class="tabs" role="radiogroup" aria-label="Trip type">
+        <input type="radio" name="trip" id="t-round" value="Round Trip" checked><label for="t-round">Round Trip</label>
+        <input type="radio" name="trip" id="t-one" value="One Way"><label for="t-one">One Way</label>
+        <input type="radio" name="trip" id="t-multi" value="Multi City"><label for="t-multi">Multi City</label>
+      </div>
+      <div class="fields f4">
+        <label>From Airport*<input name="from" required placeholder="Calgary (YYC)" list="airports"></label>
+        <label>To Airport*<input name="to" required placeholder="Delhi (DEL)" list="airports"></label>
+        <label>Departure Date*<input type="date" name="departure" required></label>
+        <label class="ret">Return Date<input type="date" name="return"></label>
+        <label class="pax">Adults<input type="number" name="adults" min="1" value="1"></label>
+        <label class="pax">Children<input type="number" name="children" min="0" value="0"></label>
+        <label class="pax">Infants<input type="number" name="infants" min="0" value="0"></label>
+        <label>Cabin Preference
+          <select name="cabin"><option>Economy</option><option>Premium Economy</option><option>Business</option><option>First</option></select>
+        </label>
+        <label>Airline Preference<input name="airline" placeholder="Any airline"></label>
+        <label>Budget<input name="budget" placeholder="Optional"></label>
+        <label class="full">Notes<textarea name="notes" rows="3" placeholder="Preferred airline, flexible dates, baggage, visa needs, or anything important."></textarea></label>
+      </div>
+      <p class="multi-note">Multi City: please list each leg (route and date) in Notes.</p>
+      <div class="form-foot">
+        <p class="muted">Tell us your travel requirements like route, dates, and passengers. Our team will find the best travel plan for you.</p>
+        <button class="btn btn-primary" type="submit">Proceed Flight Request</button>
+      </div>
+      <datalist id="airports"><option value="Calgary (YYC)"><option value="Toronto (YYZ)"><option value="Vancouver (YVR)"><option value="Delhi (DEL)"><option value="Amritsar (ATQ)"><option value="Mumbai (BOM)"><option value="Lahore (LHE)"><option value="Karachi (KHI)"><option value="Islamabad (ISB)"><option value="Dubai (DXB)"><option value="Jeddah (JED)"><option value="London (LHR)"></datalist>
+    </form>
+
+    </div>
 </section>
 
-<!-- GENERAL ENQUIRY -->
-<section class="sec alt" id="general-enquiry">
-  <div class="wrap">
-    <form class="card form" id="enquiry" action="mailto:shivani@mctworld.ca?cc=nidhi@mctworld.ca&amp;subject=General%20Travel%20Enquiry" method="post" enctype="text/plain">
-      <h3>General Enquiry</h3>
-      <p class="muted">For packages, Umrah/Hajj, Gurudwara tours, and general travel enquiries.</p>
-      <div class="fields f2">
-        <label>Passenger Name*<input name="name" required></label>
-        <label>Number of Passengers*<input type="number" name="passengers" min="1" required></label>
-        <label>Travelling From*<input name="from" required list="airports"></label>
-        <label>Travelling To*<input name="to" required list="airports"></label>
-        <label>Travel Dates — From*<input type="date" name="date_from" required></label>
-        <label>Travel Dates — To*<input type="date" name="date_to" required></label>
-        <fieldset class="yn"><legend>Passenger Below 12?</legend>
-          <input type="radio" name="below12" id="b-no" value="No" checked><label for="b-no">No</label>
-          <input type="radio" name="below12" id="b-yes" value="Yes"><label for="b-yes">Yes</label>
-        </fieldset>
-        <label>Phone Number*<input type="tel" name="phone" required inputmode="numeric" pattern="[0-9+()\-\s]{7,20}" placeholder="403-590-3700"></label>
-        <label class="full">Email*<input type="email" name="email" required></label>
-      </div>
-      <div class="form-foot"><span></span><button class="btn btn-primary" type="submit">Submit Enquiry</button></div>
-    </form>
+<section class="sec" id="about">
+  <div class="wrap about">
+    <div>
+
+      <h2>Trusted, affordable travel with personal care</h2>
+      <p>Multi Culture Travel World has proudly served Canada since 1992, offering trusted and affordable travel services with personalized customer care. Based in Calgary, our experienced team specializes in the cheapest flight tickets, vacation packages, Umrah &amp; Hajj, Gurudwara Panja Sahib tours, cruises, hotels, visas, and insurance — wherever in the world you're headed.</p>
+    </div>
+    <div class="stats">
+      <div><strong>30+</strong><span>Years Experience</span></div>
+      <div><strong>1000s</strong><span>of Satisfied Clients</span></div>
+      <div><strong>7 Days</strong><span>Open a Week</span></div>
+      <div><strong>100%</strong><span>Personalized Service</span></div>
+    </div>
   </div>
 </section>
 
@@ -167,43 +197,29 @@
   </div>
 </section>
 
-<!-- BOOKING -->
-<section class="sec" id="book">
+<!-- GENERAL ENQUIRY -->
+<section class="sec" id="general-enquiry">
   <div class="wrap">
-    <div class="head"><h2>Send us your travel request</h2></div>
-
-    <!-- Option A -->
-    <form class="card form flight" id="flight" action="mailto:shivani@mctworld.ca?cc=nidhi@mctworld.ca&amp;subject=Flight%20Search%20Request" method="post" enctype="text/plain">
-      <h3>Quick Flight Search Request</h3>
-      <div class="tabs" role="radiogroup" aria-label="Trip type">
-        <input type="radio" name="trip" id="t-round" value="Round Trip" checked><label for="t-round">Round Trip</label>
-        <input type="radio" name="trip" id="t-one" value="One Way"><label for="t-one">One Way</label>
-        <input type="radio" name="trip" id="t-multi" value="Multi City"><label for="t-multi">Multi City</label>
+    <form class="card form" id="enquiry" action="mailto:shivani@mctworld.ca?cc=nidhi@mctworld.ca&amp;subject=General%20Travel%20Enquiry" method="post" enctype="text/plain">
+      <h3>General Enquiry</h3>
+      <p class="muted">For packages, Umrah/Hajj, Gurudwara tours, and general travel enquiries.</p>
+      <div class="fields f2">
+        <label>Passenger Name*<input name="name" required></label>
+        <label>Number of Passengers*<input type="number" name="passengers" min="1" required></label>
+        <label>Travelling From*<input name="from" required list="airports"></label>
+        <label>Travelling To*<input name="to" required list="airports"></label>
+        <label>Travel Dates — From*<input type="date" name="date_from" required></label>
+        <label>Travel Dates — To*<input type="date" name="date_to" required></label>
+        <fieldset class="yn"><legend>Passenger Below 12?</legend>
+          <input type="radio" name="below12" id="b-no" value="No" checked><label for="b-no">No</label>
+          <input type="radio" name="below12" id="b-yes" value="Yes"><label for="b-yes">Yes</label>
+        </fieldset>
+        <label>Phone Number*<input type="tel" name="phone" required inputmode="numeric" pattern="[0-9+()\-\s]{7,20}" placeholder="403-590-3700"></label>
+        <label class="full">Email*<input type="email" name="email" required></label>
       </div>
-      <div class="fields f4">
-        <label>From Airport*<input name="from" required placeholder="Calgary (YYC)" list="airports"></label>
-        <label>To Airport*<input name="to" required placeholder="Delhi (DEL)" list="airports"></label>
-        <label>Departure Date*<input type="date" name="departure" required></label>
-        <label class="ret">Return Date<input type="date" name="return"></label>
-        <label class="pax">Adults<input type="number" name="adults" min="1" value="1"></label>
-        <label class="pax">Children<input type="number" name="children" min="0" value="0"></label>
-        <label class="pax">Infants<input type="number" name="infants" min="0" value="0"></label>
-        <label>Cabin Preference
-          <select name="cabin"><option>Economy</option><option>Premium Economy</option><option>Business</option><option>First</option></select>
-        </label>
-        <label>Airline Preference<input name="airline" placeholder="Any airline"></label>
-        <label>Budget<input name="budget" placeholder="Optional"></label>
-        <label class="full">Notes<textarea name="notes" rows="3" placeholder="Preferred airline, flexible dates, baggage, visa needs, or anything important."></textarea></label>
-      </div>
-      <p class="multi-note">Multi City: please list each leg (route and date) in Notes.</p>
-      <div class="form-foot">
-        <p class="muted">Tell us your travel requirements like route, dates, and passengers. Our team will find the best travel plan for you.</p>
-        <button class="btn btn-primary" type="submit">Proceed Flight Request</button>
-      </div>
-      <datalist id="airports"><option value="Calgary (YYC)"><option value="Toronto (YYZ)"><option value="Vancouver (YVR)"><option value="Delhi (DEL)"><option value="Amritsar (ATQ)"><option value="Mumbai (BOM)"><option value="Lahore (LHE)"><option value="Karachi (KHI)"><option value="Islamabad (ISB)"><option value="Dubai (DXB)"><option value="Jeddah (JED)"><option value="London (LHR)"></datalist>
+      <div class="form-foot"><span></span><button class="btn btn-primary" type="submit">Submit Enquiry</button></div>
     </form>
-
-    </div>
+  </div>
 </section>
 
 <!-- GALLERY -->
