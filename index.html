@@ -321,5 +321,48 @@
     <p class="copy">© 2026 Multi Culture Travel World. All rights reserved.</p>
   </div>
 </footer>
+<script>
+/* Extra-smooth in-page scrolling (eased, ~0.6-1.2s). Without JS the CSS smooth scroll still works. */
+(function () {
+  var root = document.documentElement;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var raf = 0;
+  function ease(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+  function stop() { cancelAnimationFrame(raf); root.style.scrollBehavior = ''; }
+  function go(target, hash) {
+    var header = document.querySelector('.top');
+    var offset = (header ? header.offsetHeight : 68) + 8;
+    var start = window.pageYOffset;
+    var end = Math.max(0, target.getBoundingClientRect().top + start - offset);
+    var dist = end - start;
+    var dur = Math.min(1300, Math.max(650, Math.abs(dist) * 0.45));
+    var t0 = null;
+    root.style.scrollBehavior = 'auto';
+    function step(ts) {
+      if (t0 === null) t0 = ts;
+      var p = Math.min(1, (ts - t0) / dur);
+      window.scrollTo(0, start + dist * ease(p));
+      if (p < 1) raf = requestAnimationFrame(step); else root.style.scrollBehavior = '';
+    }
+    cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(step);
+    if (hash && history.pushState) history.pushState(null, '', hash);
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    var id = a.getAttribute('href');
+    var target = id.length > 1 ? document.getElementById(id.slice(1)) : document.getElementById('home');
+    if (!target) return;
+    e.preventDefault();
+    var menu = document.getElementById('menu');
+    if (menu) menu.checked = false;
+    go(target, id);
+  });
+  ['wheel', 'touchstart', 'keydown'].forEach(function (ev) {
+    window.addEventListener(ev, stop, { passive: true });
+  });
+})();
+</script>
 </body>
 </html>
