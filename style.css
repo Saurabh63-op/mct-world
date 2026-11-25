@@ -32,7 +32,6 @@ h3{font-size:1.1rem}
 .btn-ghost{border-color:rgba(255,255,255,.55);color:#fff}
 .btn-ghost:hover{background:rgba(255,255,255,.12)}
 .btn-sm{padding:.5rem 1rem;font-size:.85rem}
-.btn-call{background:var(--brand);color:#fff}
 
 /* Header */
 .top{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg2) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
@@ -237,7 +236,6 @@ footer a:hover{color:var(--accent)}
 }
 @media (max-width:820px){
   .burger{display:flex}
-  .btn-call{display:none}
   .nav{display:none;position:absolute;top:68px;left:0;right:0;flex-direction:column;gap:0;background:var(--bg2);border-bottom:1px solid var(--line);margin:0;padding:.5rem 16px 1rem}
   .nav a{padding:.8rem 0;border-bottom:1px solid var(--line);transition:color .3s ease,padding-left .3s ease}
   .nav a::after{display:none}
