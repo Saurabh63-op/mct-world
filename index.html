@@ -431,7 +431,7 @@
 (function () {
   var box = document.getElementById('lightbox');
   if (!box) return;
-  var mq = matchMedia('(max-width: 620px)');
+  var mq = matchMedia('(max-width: 620px), (hover: none) and (pointer: coarse)'); /* phones: small screen or touch device */
   var img = document.getElementById('lb-img');
   var cap = document.getElementById('lb-cap');
   var closeBtn = box.querySelector('.lb-close');
