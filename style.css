@@ -11,8 +11,8 @@
   --shadow:0 10px 30px rgba(0,0,0,.4); --hero1:#08262b; --hero2:#0d3d44;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:80px}
-body{font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;transition:background .25s,color .25s}
+html{scroll-behavior:smooth;scroll-padding-top:80px;overflow-x:clip;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{max-width:100%;overflow-x:clip;font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;transition:background .25s,color .25s}
 .sr{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px;padding:0;border:0;margin:0}
 a{color:inherit;text-decoration:none}
 ul{list-style:none}
@@ -242,6 +242,7 @@ select option{background:var(--bg2);color:var(--ink)}
 .reviews-track{--gap:1.25rem;display:flex;width:max-content;animation:reviews-slide 38s linear infinite;will-change:transform}
 .reviews:hover .reviews-track,.reviews:focus-within .reviews-track{animation-play-state:paused}
 @keyframes reviews-slide{to{transform:translateX(-50%)}}
+@media (max-width:820px){.reviews{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scrollbar-width:none;touch-action:pan-x pan-y}.reviews::-webkit-scrollbar{display:none}.reviews-track{animation:none}}
 .quote{flex:0 0 min(380px,82vw);margin:0 var(--gap) 0 0;padding:1.6rem;position:relative;display:flex;flex-direction:column;gap:1rem}
 @media (prefers-reduced-motion:reduce){.reviews{-webkit-mask-image:none;mask-image:none;overflow-x:auto;scroll-snap-type:x mandatory}.reviews-track{animation:none}.reviews-track .quote{scroll-snap-align:start}.reviews-track .quote[aria-hidden="true"]{display:none}}
 .q-top{display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap}
@@ -298,18 +299,22 @@ footer a:hover{color:var(--accent)}
   .f4>*{grid-column:1/-1}
   .f4>.pax{grid-column:auto}
   .svc.wide{grid-column:auto}
-  body>footer{padding:2.4rem 0 1.2rem}
-  .foot-grid{grid-template-columns:1fr;gap:0;margin-bottom:1.2rem}
-  .foot-grid>div{padding:1.3rem 0;border-bottom:1px solid #1f3338}
-  .foot-grid>div:first-child{padding-top:0}
-  .foot-grid>div:last-child{border-bottom:0}
-  body>footer h4{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:#8ea3a9;margin-bottom:.6rem}
-  .fnote{font-size:.85rem;line-height:1.6;max-width:none}
-  body>footer address,body>footer p{font-size:.95rem}
-  body>footer .foot-grid a[href^="tel"],body>footer .foot-grid a[href^="mailto"]{display:inline-block;padding:.3rem 0;font-weight:600;color:#fff}
-  .airlines.small{gap:.45rem;justify-content:flex-start}
-  .airlines.small li{padding:.3rem .8rem;font-size:.75rem}
-  .copy{margin-top:1.1rem;font-size:.75rem}
+  /* Footer on phones: compact 3-column layout */
+  body>footer{padding:2rem 0 1rem}
+  .foot-grid{grid-template-columns:1.05fr .95fr 1.2fr;gap:.8rem;margin-bottom:1rem;align-items:start}
+  body>footer .logo{width:100%;max-width:150px;height:auto}
+  .fnote{font-size:.62rem;line-height:1.5;margin-top:.6rem;max-width:none}
+  body>footer h4{font-size:.78rem;letter-spacing:0;text-transform:none;color:#fff;margin-bottom:.45rem}
+  body>footer address,body>footer .foot-grid p{font-size:.7rem;line-height:1.5}
+  body>footer address{margin-bottom:.35rem}
+  body>footer .foot-grid p{margin-bottom:.25rem}
+  body>footer .foot-grid a[href^="tel"],body>footer .foot-grid a[href^="mailto"]{color:#fff;font-weight:600;overflow-wrap:normal}
+  body>footer .foot-grid a[href^="mailto"]{font-size:.64rem}
+  .social{gap:.45rem;margin-top:.5rem}
+  .social a{width:30px;height:30px;font-size:.85rem}
+  .airlines.small{gap:.4rem;justify-content:center}
+  .airlines.small li{padding:.22rem .65rem;font-size:.66rem}
+  .copy{margin-top:1rem;font-size:.68rem}
   .gallery{--cols:2;--gap:.6rem}
   .g-d{display:none}
   .g-m{display:block}

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1">
 <title>Multi Culture Travel World | Calgary Travel Agency Since 1992</title>
 <meta name="description" content="Multi Culture Travel World, Calgary: cheapest flights, vacation packages, Umrah & Hajj, Gurudwara Panja Sahib tours, cruises, hotels, visas and insurance. Serving Canada since 1992.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -380,7 +380,7 @@
     <div>
       <h4>Contact</h4>
       <p><a href="tel:+14035903700">403-590-3700</a></p>
-      <p><a href="mailto:shivani@mctworld.ca">shivani@mctworld.ca</a></p>
+      <p><a href="mailto:shivani@mctworld.ca">shivani@<wbr>mctworld.ca</a></p>
       <p class="social">
         <a href="https://www.instagram.com/multiculturetravelworld.yyc/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
         <a href="https://www.facebook.com/people/Multi-Culture-Travel-World/61591738600027/" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
@@ -434,6 +434,38 @@
   if (more) more.addEventListener('change', function () {
     if (!more.checked) { var g = document.getElementById('gallery'); if (g) go(g); }
   });
+  /* Testimonials: auto-scroll on mobile, but the user can swipe by hand anytime */
+  var rv = document.querySelector('.reviews');
+  if (rv) {
+    var mq = matchMedia('(max-width: 820px)');
+    var pos = 0, held = false, timer = 0;
+    var half = function () { return rv.scrollWidth / 2; };
+    var hold = function () { held = true; clearTimeout(timer); };
+    var release = function () {
+      clearTimeout(timer);
+      timer = setTimeout(function () { pos = rv.scrollLeft; held = false; }, 2500);
+    };
+    ['touchstart', 'pointerdown', 'wheel', 'mousedown'].forEach(function (ev) {
+      rv.addEventListener(ev, hold, { passive: true });
+    });
+    ['touchend', 'touchcancel', 'pointerup', 'mouseup', 'mouseleave'].forEach(function (ev) {
+      rv.addEventListener(ev, release, { passive: true });
+    });
+    rv.addEventListener('scroll', function () {
+      if (!mq.matches) return;
+      if (held) pos = rv.scrollLeft;
+      if (rv.scrollLeft < 1 && held) { rv.scrollLeft = half(); pos = rv.scrollLeft; }
+      else if (rv.scrollLeft >= half() && held) { rv.scrollLeft -= half(); pos = rv.scrollLeft; }
+    }, { passive: true });
+    (function tick() {
+      if (mq.matches && !held) {
+        pos += 0.55;
+        if (pos >= half()) pos -= half();
+        rv.scrollLeft = pos;
+      }
+      requestAnimationFrame(tick);
+    })();
+  }
   ['wheel', 'touchstart', 'keydown'].forEach(function (ev) {
     window.addEventListener(ev, stop, { passive: true });
   });
