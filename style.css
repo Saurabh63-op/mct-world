@@ -1,6 +1,6 @@
 /* MCT World landing page — plain CSS, no JS */
 :root{
-  --font-head:"Playfair Display",Georgia,"Times New Roman",serif;
+  --font-head:"Montserrat","Plus Jakarta Sans",system-ui,sans-serif;
   --bg:#f6f4ef; --bg2:#ffffff; --alt:#eef2f1; --ink:#14232b; --muted:#5b6b73;
   --line:#dfe5e3; --brand:#0f5c63; --brand2:#0a3f45; --accent:#e8762b; --accent2:#c85f1a;
   --gold:#c9a24a; --shadow:0 10px 30px rgba(15,60,70,.10); --r:16px;
@@ -19,9 +19,9 @@ a{color:inherit;text-decoration:none}
 ul{list-style:none}
 .wrap{width:min(1180px,100% - 32px);margin-inline:auto}
 h1,h2,h3{line-height:1.15}
-h1,h2{font-family:var(--font-head);font-weight:700;letter-spacing:-.005em;font-variant-numeric:lining-nums}
-h3,h4{font-family:var(--font-head);font-weight:700;letter-spacing:0;font-variant-numeric:lining-nums}
-h2{font-size:clamp(1.7rem,3.4vw,2.5rem);margin-bottom:.4rem}
+h1,h2{font-family:var(--font-head);font-weight:800;letter-spacing:-.02em}
+h3,h4{font-family:var(--font-head);font-weight:700;letter-spacing:-.01em}
+h2{font-size:clamp(1.5rem,3vw,2.2rem);margin-bottom:.4rem}
 h3{font-size:1.1rem}
 .muted{color:var(--muted);font-size:.92rem}
 .center{text-align:center;margin-top:1.2rem}
@@ -70,7 +70,7 @@ footer .logo{height:42px}
 .hero-shade{position:absolute;inset:0;z-index:-1;background:radial-gradient(900px 400px at 85% 10%,rgba(232,118,43,.22),transparent 60%),linear-gradient(135deg,color-mix(in srgb,var(--hero1) 78%,transparent),color-mix(in srgb,var(--hero2) 55%,transparent))}
 @media (prefers-reduced-motion:reduce){.hero-video{display:none}}
 .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:2rem;align-items:center}
-.hero h1{font-size:clamp(2rem,5.2vw,3.7rem);margin-bottom:1rem}
+.hero h1{font-size:clamp(1.9rem,4.6vw,3.35rem);margin-bottom:1rem}
 .hero h1 em{color:var(--gold);font-style:normal}
 .lead{font-size:1.1rem;max-width:560px;opacity:.92;margin-bottom:1.8rem}
 .cta{display:flex;gap:.8rem;flex-wrap:wrap}
