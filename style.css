@@ -1,5 +1,6 @@
 /* MCT World landing page — plain CSS, no JS */
 :root{
+  --font-head:"Poppins","Plus Jakarta Sans",system-ui,sans-serif;
   --bg:#f6f4ef; --bg2:#ffffff; --alt:#eef2f1; --ink:#14232b; --muted:#5b6b73;
   --line:#dfe5e3; --brand:#0f5c63; --brand2:#0a3f45; --accent:#e8762b; --accent2:#c85f1a;
   --gold:#c9a24a; --shadow:0 10px 30px rgba(15,60,70,.10); --r:16px;
@@ -18,8 +19,9 @@ a{color:inherit;text-decoration:none}
 ul{list-style:none}
 .wrap{width:min(1180px,100% - 32px);margin-inline:auto}
 h1,h2,h3{line-height:1.15}
-h1,h2{font-family:Fraunces,Georgia,serif;font-weight:700}
-h2{font-size:clamp(1.7rem,3.2vw,2.5rem);margin-bottom:.4rem}
+h1,h2{font-family:var(--font-head);font-weight:800;letter-spacing:-.02em}
+h3,h4{font-family:var(--font-head);font-weight:700;letter-spacing:-.01em}
+h2{font-size:clamp(1.5rem,3vw,2.2rem);margin-bottom:.4rem}
 h3{font-size:1.1rem}
 .muted{color:var(--muted);font-size:.92rem}
 .center{text-align:center;margin-top:1.2rem}
@@ -68,7 +70,7 @@ footer .logo{height:42px}
 .hero-shade{position:absolute;inset:0;z-index:-1;background:radial-gradient(900px 400px at 85% 10%,rgba(232,118,43,.22),transparent 60%),linear-gradient(135deg,color-mix(in srgb,var(--hero1) 78%,transparent),color-mix(in srgb,var(--hero2) 55%,transparent))}
 @media (prefers-reduced-motion:reduce){.hero-video{display:none}}
 .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:2rem;align-items:center}
-.hero h1{font-size:clamp(2.1rem,5vw,3.8rem);margin-bottom:1rem}
+.hero h1{font-size:clamp(1.9rem,4.8vw,3.5rem);margin-bottom:1rem}
 .hero h1 em{color:var(--gold);font-style:normal}
 .lead{font-size:1.1rem;max-width:560px;opacity:.92;margin-bottom:1.8rem}
 .cta{display:flex;gap:.8rem;flex-wrap:wrap}
@@ -78,7 +80,7 @@ footer .logo{height:42px}
 .ticket::before,.ticket::after{content:"";position:absolute;top:58%;width:22px;height:22px;border-radius:50%;background:var(--hero2)}
 .ticket::before{left:-11px}.ticket::after{right:-11px}
 .t-top{display:flex;justify-content:space-between;font-size:.7rem;letter-spacing:.15em;font-weight:700;color:var(--accent)}
-.t-route{display:flex;align-items:center;justify-content:space-between;margin:1.2rem 0;font-family:Fraunces,serif;font-size:1.1rem;gap:.4rem;flex-wrap:wrap}
+.t-route{display:flex;align-items:center;justify-content:space-between;margin:1.2rem 0;font-family:var(--font-head);font-size:1.1rem;gap:.4rem;flex-wrap:wrap}
 .t-route i{font-style:normal;color:#9aa8ad;font-size:.8rem;letter-spacing:.1em}
 .t-bot{display:flex;flex-wrap:wrap;gap:.4rem;border-top:2px dashed #cfd8da;padding-top:.9rem}
 .t-bot span{background:#eef2f1;border-radius:999px;padding:.15rem .7rem;font-size:.75rem;font-weight:600}
@@ -100,7 +102,7 @@ footer .logo{height:42px}
 .about p{color:var(--muted)}
 .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
 .stats div{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:1.3rem;text-align:center;box-shadow:var(--shadow)}
-.stats strong{display:block;font-family:Fraunces,serif;font-size:1.9rem;color:var(--brand)}
+.stats strong{display:block;font-family:var(--font-head);font-size:1.9rem;color:var(--brand)}
 .stats span{font-size:.85rem;color:var(--muted)}
 
 /* Services */
@@ -136,7 +138,7 @@ footer .logo{height:42px}
 .panel h3{margin-bottom:1rem}
 .tiers{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
 .tier{border-radius:12px;padding:1rem;border:1px solid var(--line);display:flex;flex-direction:column}
-.tier b{font-family:Fraunces,serif;font-size:1.15rem}
+.tier b{font-family:var(--font-head);font-size:1.15rem}
 .tier span{color:var(--gold);font-weight:700}
 .tier em{font-style:normal;color:var(--muted);font-size:.85rem}
 .tier.diamond{background:linear-gradient(135deg,color-mix(in srgb,var(--brand) 18%,transparent),transparent)}
@@ -231,7 +233,7 @@ select option{background:var(--bg2);color:var(--ink)}
 
 /* Why */
 .why{padding:1.6rem;text-align:center}
-.why b{display:block;font-family:Fraunces,serif;font-size:2.4rem;color:var(--accent);line-height:1}
+.why b{display:block;font-family:var(--font-head);font-size:2.4rem;color:var(--accent);line-height:1}
 .why p{margin-top:.6rem;font-weight:600}
 .partners-t{text-align:center;margin:2.4rem 0 .9rem;color:var(--muted);font-size:.85rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
 .airlines{display:flex;flex-wrap:wrap;gap:.7rem;justify-content:center}
@@ -250,7 +252,7 @@ select option{background:var(--bg2);color:var(--ink)}
 .q-tag{background:color-mix(in srgb,var(--brand) 12%,transparent);color:var(--brand);border-radius:999px;padding:.2rem .75rem;font-size:.75rem;font-weight:700}
 .quote p{margin:0;flex:1}
 .quote footer{background:transparent;padding:1rem 0 0;border-top:1px solid var(--line);display:flex;align-items:center;gap:.75rem;color:var(--ink);font-size:.9rem}
-.q-av{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;display:grid;place-items:center;font-family:Fraunces,serif;font-weight:700;font-size:.95rem;flex-shrink:0}
+.q-av{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;display:grid;place-items:center;font-family:var(--font-head);font-weight:700;font-size:.95rem;flex-shrink:0}
 .quote footer div{display:flex;flex-direction:column;line-height:1.25}
 .quote footer small{color:var(--muted);font-weight:500;font-size:.78rem}
 
