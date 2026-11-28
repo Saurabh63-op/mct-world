@@ -19,8 +19,8 @@ a{color:inherit;text-decoration:none}
 ul{list-style:none}
 .wrap{width:min(1180px,100% - 32px);margin-inline:auto}
 h1,h2,h3{line-height:1.15}
-h1,h2{font-family:var(--font-head);font-weight:800;letter-spacing:-.02em}
-h3,h4{font-family:var(--font-head);font-weight:700;letter-spacing:-.01em}
+h1,h2{font-family:var(--font-head);font-weight:400;letter-spacing:-.015em}
+h3,h4{font-family:var(--font-head);font-weight:400;letter-spacing:-.005em}
 h2{font-size:clamp(1.5rem,3vw,2.2rem);margin-bottom:.4rem}
 h3{font-size:1.1rem}
 .muted{color:var(--muted);font-size:.92rem}
