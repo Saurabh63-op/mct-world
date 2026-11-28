@@ -228,7 +228,6 @@
   <div class="wrap">
     <div class="head"><h2>Moments from Our Travelers</h2></div>
     <div class="gallery-box">
-    <input type="checkbox" id="gallery-more" class="sr" aria-label="Show more photos">
     <div class="gallery">
       <figure class="g"><img src="images/gallery/WhatsApp%20Image%202026-11-28%20at%2012.39.50%20PM.jpeg" alt="Air Canada Circle of Excellence Platinum 2026 trophy and certificate awarded to Multi Culture Travel World" width="1600" height="900" loading="lazy" decoding="async"><figcaption>Air Canada — Circle of Excellence Platinum 2026</figcaption></figure>
       <figure class="g"><img src="images/gallery/WhatsApp%20Image%202026-11-28%20at%2012.39.50%20PM%20(1).jpeg" alt="Multi Culture Travel World team holding the Air Canada Platinum award certificate in the Calgary office" width="1600" height="900" loading="lazy" decoding="async"><figcaption>Our Team — Celebrating the Air Canada Award</figcaption></figure>
@@ -263,7 +262,7 @@
         </div>
       </div>
     </div>
-    <label for="gallery-more" class="btn btn-more"><span class="more-t">View More</span><span class="less-t">View Less</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></label>
+    <label for="gallery-more" class="btn btn-more"><input type="checkbox" id="gallery-more" class="sr" aria-label="Show more photos"><span class="more-t">View More</span><span class="less-t">View Less</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></label>
     </div>
     <p class="muted center">Highlights from our popular destinations and guided tours.</p>
   </div>
@@ -548,8 +547,23 @@
     go(target, id);
   });
   var more = document.getElementById('gallery-more');
+  /* View Less on desktop: keep the button where it is on screen while the photos collapse above it */
+  function keepButtonInPlace() {
+    var btn = document.querySelector('.btn-more'); if (!btn) return;
+    var top0 = btn.getBoundingClientRect().top, t0 = performance.now();
+    root.style.scrollBehavior = 'auto';
+    cancelAnimationFrame(raf);
+    (function f() {
+      var d = btn.getBoundingClientRect().top - top0;
+      if (Math.abs(d) > 0.5) window.scrollBy(0, d);
+      if (performance.now() - t0 < 950) raf = requestAnimationFrame(f);
+      else root.style.scrollBehavior = '';
+    })();
+  }
   if (more) more.addEventListener('change', function () {
-    if (!more.checked) { var g = document.getElementById('gallery'); if (g) go(g); }
+    if (more.checked) return;
+    if (matchMedia('(max-width: 620px)').matches) { var g = document.getElementById('gallery'); if (g) go(g); }
+    else keepButtonInPlace();
   });
   /* Testimonials: auto-scroll on mobile, but the user can swipe by hand anytime */
   var rv = document.querySelector('.reviews');
