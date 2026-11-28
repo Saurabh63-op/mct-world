@@ -364,34 +364,107 @@
 
 <!-- FOOTER -->
 <footer id="contact">
-  <div class="wrap foot-grid">
-    <div>
+  <div class="wrap f-grid">
+    <div class="f-brand">
       <a class="brand" href="#home" aria-label="Multi Culture Travel World home"><img class="logo" src="images/assets/logo-horizontal-white.png" width="1580" height="272" alt="Multi Culture Travel World"></a>
       <p class="fnote">Make sure to purchase your Travel Insurance, Super Visa, or Visitor to Canada Insurance with your tickets — lowest rates guaranteed. One stop for all your Visa and Ticketing.</p>
     </div>
-    <div>
-      <h4>Visit Us</h4>
-      <address>
-        Multiculture Travel World (Beside Safeway)<br>
-        24-55 Castelridge Blvd NE,<br>Calgary, AB T3J 3J8
-      </address>
-      <p>Open 7 days a week</p>
+
+    <div class="f-contact">
+      <h4>Contact Us</h4>
+      <ul class="f-contact-list">
+        <li><span class="f-ico" aria-hidden="true"><i class="fa-regular fa-envelope"></i></span><div><small>Mail us</small><a href="mailto:shivani@mctworld.ca">shivani@mctworld.ca</a></div></li>
+        <li><span class="f-ico" aria-hidden="true"><i class="fa-solid fa-phone"></i></span><div><small>Call us</small><a href="tel:+14035903700">403-590-3700</a></div></li>
+        <li><span class="f-ico" aria-hidden="true"><i class="fa-solid fa-location-dot"></i></span><div><small>Visit us</small><address>Multiculture Travel World (Beside Safeway), 24-55 Castelridge Blvd NE, Calgary, AB T3J 3J8</address></div></li>
+        <li><span class="f-ico" aria-hidden="true"><i class="fa-regular fa-clock"></i></span><div><small>Opening hours</small><strong>Open 7 days a week</strong></div></li>
+      </ul>
     </div>
-    <div>
-      <h4>Contact</h4>
-      <p><a href="tel:+14035903700">403-590-3700</a></p>
-      <p><a href="mailto:shivani@mctworld.ca">shivani@<wbr>mctworld.ca</a></p>
+
+    <div class="f-links">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#packages">Packages</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#reviews">Testimonials</a></li>
+        <li><a href="#payment">Pay Online</a></li>
+      </ul>
+    </div>
+
+    <div class="f-links">
+      <h4>Our Services</h4>
+      <ul>
+        <li><a href="#book">Flight Booking</a></li>
+        <li><a href="#packages">Vacation Packages</a></li>
+        <li><a href="#packages">Umrah &amp; Hajj</a></li>
+        <li><a href="#packages">Gurudwara Tours</a></li>
+        <li><a href="#general-enquiry">Visa Assistance</a></li>
+        <li><a href="#general-enquiry">Travel Insurance</a></li>
+      </ul>
+    </div>
+
+    <div class="f-follow">
+      <h4>Follow Us</h4>
       <p class="social">
         <a href="https://www.instagram.com/multiculturetravelworld.yyc/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
         <a href="https://www.facebook.com/people/Multi-Culture-Travel-World/61591738600027/" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
       </p>
     </div>
   </div>
+
   <div class="wrap">
     <ul class="airlines small"><li>British Airways</li><li>Air Canada</li><li>KLM</li><li>Etihad</li><li>Air India</li><li>PIA</li><li>Qatar Airways</li></ul>
     <p class="copy">© 2026 Multi Culture Travel World. All rights reserved.</p>
   </div>
 </footer>
+<!-- Photo viewer (phones only) -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
+  <button class="lb-close" type="button" aria-label="Close photo"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+  <figure class="lb-fig">
+    <img id="lb-img" src="" alt="">
+    <figcaption id="lb-cap"></figcaption>
+  </figure>
+</div>
+<script>
+/* Gallery photo viewer: tap a photo on phones to enlarge it, X (or outside tap / Esc) to close */
+(function () {
+  var box = document.getElementById('lightbox');
+  if (!box) return;
+  var mq = matchMedia('(max-width: 620px)');
+  var img = document.getElementById('lb-img');
+  var cap = document.getElementById('lb-cap');
+  var closeBtn = box.querySelector('.lb-close');
+  var lastFocus = null;
+  function open(src, alt, text) {
+    lastFocus = document.activeElement;
+    img.src = src; img.alt = alt || ''; cap.textContent = text || '';
+    box.hidden = false;
+    document.documentElement.classList.add('lb-open');
+    void box.offsetWidth; /* force reflow so the fade-in transition runs */
+    box.classList.add('is-open');
+    closeBtn.focus();
+  }
+  function close() {
+    box.classList.remove('is-open');
+    document.documentElement.classList.remove('lb-open');
+    setTimeout(function () { box.hidden = true; img.removeAttribute('src'); }, 250);
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest ? e.target.closest('.gallery .g img') : null;
+    if (!t || !mq.matches) return;
+    var fig = t.closest('.g');
+    var c = fig && fig.querySelector('figcaption');
+    open(t.currentSrc || t.src, t.alt, c ? c.textContent : '');
+  });
+  closeBtn.addEventListener('click', close);
+  box.addEventListener('click', function (e) { if (e.target === box || e.target.classList.contains('lb-fig')) close(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !box.hidden) close(); });
+  var onChange = function () { if (!mq.matches && !box.hidden) close(); };
+  if (mq.addEventListener) mq.addEventListener('change', onChange); else if (mq.addListener) mq.addListener(onChange);
+})();
+</script>
 <script>
 /* Extra-smooth in-page scrolling (eased, ~0.6-1.2s). Without JS the CSS smooth scroll still works. */
 (function () {
