@@ -17,6 +17,7 @@
 <body>
 <input type="checkbox" id="theme" class="sr" aria-label="Dark mode">
 <input type="checkbox" id="menu" class="sr" aria-label="Menu">
+<label for="menu" class="menu-backdrop" aria-label="Close menu"></label>
 
 <header class="top">
   <div class="wrap bar">
@@ -556,13 +557,16 @@
     if (hash && history.pushState) history.pushState(null, '', hash);
   }
   document.addEventListener('click', function (e) {
+    var menu = document.getElementById('menu');
+    if (menu && menu.checked && e.target.closest && e.target.closest('.nav a')) {
+      menu.checked = false;
+    }
     var a = e.target.closest && e.target.closest('a[href^="#"]');
     if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey) return;
     var id = a.getAttribute('href');
     var target = id.length > 1 ? document.getElementById(id.slice(1)) : document.getElementById('home');
     if (!target) return;
     e.preventDefault();
-    var menu = document.getElementById('menu');
     if (menu) menu.checked = false;
     go(target, id);
   });
