@@ -27,7 +27,7 @@
       <a href="#book">Book</a>
       <a href="#gallery">Gallery</a>
       <a href="#why">Why Us</a>
-      <a href="#contact">Contact</a>
+      <a href="#general-enquiry">Contact</a>
     </nav>
     <div class="actions">
       <label for="theme" class="icon-btn" title="Toggle dark mode"><span class="i-sun">☀</span><span class="i-moon">☾</span></label>
@@ -40,26 +40,15 @@
 
 <!-- HERO -->
 <section class="hero">
-  <video class="hero-video" autoplay muted loop playsinline preload="metadata" aria-hidden="true">
-    <source src="videos/3966-175963620.mp4" type="video/mp4">
-  </video>
+  <img class="hero-bg" src="images/hero-bg.webp" width="1376" height="768" alt="" aria-hidden="true" fetchpriority="high" decoding="async">
   <div class="hero-shade" aria-hidden="true"></div>
   <div class="wrap hero-grid">
     <div class="hero-copy">
-
       <h1>Your Trusted Travel Partner <em>Since 1992</em></h1>
       <p class="lead">Multi Culture Travel World — Flights, Vacation Packages, Umrah &amp; Hajj, Gurudwara Panja Sahib Tours &amp; More, from our Calgary office.</p>
       <div class="cta">
         <a class="btn btn-primary" href="#book">Get a Free Quote</a>
         <a class="btn btn-ghost" href="tel:+14035903700">Call Now: 403-590-3700</a>
-      </div>
-    </div>
-    <div class="hero-art" aria-hidden="true">
-      <div class="orb"></div>
-      <div class="ticket">
-        <div class="t-top"><span class="t-brand"><img src="images/assets/logo-mark.png" width="298" height="298" alt="">BOARDING PASS</span><span>YYC ✈</span></div>
-        <div class="t-route"><b>CALGARY</b><i>— — — ✈ — — —</i><b>ANYWHERE</b></div>
-        <div class="t-bot"><span>Flights</span><span>Umrah &amp; Hajj</span><span>Yatra</span><span>Cruises</span></div>
       </div>
     </div>
   </div>
@@ -107,10 +96,10 @@
         <label>To Airport*<input name="to" required placeholder="Delhi (DEL)" list="airports"></label>
         <label>Departure Date*<input type="date" name="departure" required></label>
         <label class="ret">Return Date<input type="date" name="return"></label>
-        <label class="pax">Adults<input type="number" name="adults" min="1" value="1"></label>
-        <label class="pax">Children<input type="number" name="children" min="0" value="0"></label>
-        <label class="pax">Infants<input type="number" name="infants" min="0" value="0"></label>
-        <label>Cabin Preference
+        <label class="pax">Adults<small>12 yrs &amp; above</small><input type="number" name="adults" min="1" value="1"></label>
+        <label class="pax">Children<small>Below 12 yrs</small><input type="number" name="children" min="0" value="0"></label>
+        <label class="pax">Infants<small>Below 2 yrs</small><input type="number" name="infants" min="0" value="0"></label>
+        <label>Cabin Preference<small>Class of travel</small>
           <select name="cabin"><option>Economy</option><option>Premium Economy</option><option>Business</option><option>First</option></select>
         </label>
         <label>Airline Preference<input name="airline" placeholder="Any airline"></label>
@@ -149,15 +138,15 @@
   <div class="wrap">
     <div class="head"><h2>Our Services</h2></div>
     <div class="grid cols4">
-      <article class="card svc"><span class="ico" aria-hidden="true"><i class="fa-solid fa-plane"></i></span><h3>Flight Booking</h3><p>Cheapest fares to India, Pakistan, Dubai, Mexico, Hawaii, Las Vegas, Europe &amp; beyond.</p></article>
-      <article class="card svc"><span class="ico" aria-hidden="true"><i class="fa-solid fa-umbrella-beach"></i></span><h3>Vacation Packages</h3><p>Curated holiday, family &amp; group packages.</p></article>
-      <article class="card svc"><span class="ico" aria-hidden="true"><i class="fa-solid fa-kaaba"></i></span><h3>Umrah &amp; Hajj Packages</h3><p>Economy to 5-star options with hotel, visa &amp; transport.</p></article>
-      <article class="card svc"><span class="ico" aria-hidden="true"><i class="fa-solid fa-khanda"></i></span><h3>Gurudwara Panja Sahib Tours</h3><p>Guided Sikh pilgrimage tours.</p></article>
-      <article class="card svc"><span class="ico" aria-hidden="true"><i class="fa-solid fa-ship"></i></span><h3>Cruise Bookings</h3><p>Cruise reservations for every budget.</p></article>
-      <article class="card svc"><span class="ico" aria-hidden="true"><i class="fa-solid fa-hotel"></i></span><h3>Hotel Reservations</h3><p>Hotel bookings matched to destination and budget.</p></article>
-      <article class="card svc"><span class="ico" aria-hidden="true"><i class="fa-solid fa-passport"></i></span><h3>Visa Assistance</h3><p>Guidance and document support for visa applications.</p></article>
-      <article class="card svc"><span class="ico" aria-hidden="true"><i class="fa-solid fa-shield-heart"></i></span><h3>Travel, Visitor &amp; Super Visa Insurance</h3><p>Protection for medical emergencies, cancellations &amp; interruptions.</p></article>
-      <article class="card svc wide"><span class="ico" aria-hidden="true"><i class="fa-solid fa-money-bill-transfer"></i></span><h3>Western Union Money Transfer</h3><p>Fast, reliable money transfer services.</p></article>
+      <article class="card svc"><div class="svc-img"><img src="images/services/flight.webp" alt="White passenger airplane flying above the clouds" width="1312" height="816" loading="lazy" decoding="async"></div><div class="svc-body"><span class="ico" aria-hidden="true"><i class="fa-solid fa-plane"></i></span><h3>Flight Booking</h3><p>Cheapest fares to India, Pakistan, Dubai, Mexico, Hawaii, Las Vegas, Europe &amp; beyond.</p></div></article>
+      <article class="card svc"><div class="svc-img"><img src="images/services/vacation.webp" alt="Tropical beach with sun loungers, an umbrella and palm trees" width="1312" height="816" loading="lazy" decoding="async"></div><div class="svc-body"><span class="ico" aria-hidden="true"><i class="fa-solid fa-umbrella-beach"></i></span><h3>Vacation Packages</h3><p>Curated holiday, family &amp; group packages.</p></div></article>
+      <article class="card svc"><div class="svc-img"><img src="images/services/umrah.webp" alt="The Kaaba in Masjid al-Haram, Mecca, at sunrise" width="1312" height="816" loading="lazy" decoding="async"></div><div class="svc-body"><span class="ico" aria-hidden="true"><i class="fa-solid fa-kaaba"></i></span><h3>Umrah &amp; Hajj Packages</h3><p>Economy to 5-star options with hotel, visa &amp; transport.</p></div></article>
+      <article class="card svc"><div class="svc-img"><img src="images/services/gurudwara.webp" alt="White marble Gurudwara with a reflecting pool and saffron flag" width="1312" height="816" loading="lazy" decoding="async"></div><div class="svc-body"><span class="ico" aria-hidden="true"><i class="fa-solid fa-khanda"></i></span><h3>Gurudwara Panja Sahib Tours</h3><p>Guided Sikh pilgrimage tours.</p></div></article>
+      <article class="card svc"><div class="svc-img"><img src="images/services/cruise.webp" alt="Luxury cruise ship sailing on a calm blue sea" width="1312" height="816" loading="lazy" decoding="async"></div><div class="svc-body"><span class="ico" aria-hidden="true"><i class="fa-solid fa-ship"></i></span><h3>Cruise Bookings</h3><p>Cruise reservations for every budget.</p></div></article>
+      <article class="card svc"><div class="svc-img"><img src="images/services/hotel.webp" alt="Modern luxury hotel room with a city view" width="1312" height="816" loading="lazy" decoding="async"></div><div class="svc-body"><span class="ico" aria-hidden="true"><i class="fa-solid fa-hotel"></i></span><h3>Hotel Reservations</h3><p>Hotel bookings matched to destination and budget.</p></div></article>
+      <article class="card svc"><div class="svc-img"><img src="images/services/visa.webp" alt="Passport, boarding pass and a globe on a wooden desk" width="1312" height="816" loading="lazy" decoding="async"></div><div class="svc-body"><span class="ico" aria-hidden="true"><i class="fa-solid fa-passport"></i></span><h3>Visa Assistance</h3><p>Guidance and document support for visa applications.</p></div></article>
+      <article class="card svc"><div class="svc-img"><img src="images/services/insurance.webp" alt="Suitcase and passport under a protective glass dome" width="1312" height="816" loading="lazy" decoding="async"></div><div class="svc-body"><span class="ico" aria-hidden="true"><i class="fa-solid fa-shield-heart"></i></span><h3>Travel, Visitor &amp; Super Visa Insurance</h3><p>Protection for medical emergencies, cancellations &amp; interruptions.</p></div></article>
+      <article class="card svc wide"><div class="svc-img"><img src="images/services/transfer.webp" alt="Hand holding a phone showing a money transfer next to banknotes" width="1312" height="816" loading="lazy" decoding="async"></div><div class="svc-body"><span class="ico" aria-hidden="true"><i class="fa-solid fa-money-bill-transfer"></i></span><h3>Western Union Money Transfer</h3><p>Fast, reliable money transfer services.</p></div></article>
     </div>
   </div>
 </section>
@@ -166,13 +155,15 @@
 <section class="sec alt" id="packages">
   <div class="wrap">
     <div class="head"><h2>Vacation Packages</h2></div>
-    <div class="grid cols3">
-      <article class="card pkg p1"><div class="pkg-img"><img src="images/pkg-india.jpg" alt="Taj Mahal in Agra, India at sunrise" loading="lazy"><span class="tag">Family / Holiday</span></div><div class="pkg-b"><h3>India</h3><p class="muted">Delhi / Mumbai / Chennai</p><p class="dur">7–10 nights</p></div></article>
-      <article class="card pkg p2"><div class="pkg-img"><img src="images/pkg-pakistan.jpg" alt="Badshahi Mosque in Lahore, Pakistan at sunset" loading="lazy"><span class="tag">Family / Religious</span></div><div class="pkg-b"><h3>Pakistan</h3><p class="muted">Lahore / Karachi</p><p class="dur">7–10 nights</p></div></article>
-      <article class="card pkg p3"><div class="pkg-img"><img src="images/pkg-dubai.jpg" alt="Dubai skyline with Burj Khalifa at dusk" loading="lazy"><span class="tag">Family Escape</span></div><div class="pkg-b"><h3>Dubai, UAE</h3><p class="muted">&nbsp;</p><p class="dur">6 nights</p></div></article>
+    <div class="grid cols4">
       <article class="card pkg p4"><div class="pkg-img"><img src="images/pkg-mexico.jpg" alt="Turquoise Caribbean beach in Cancun, Mexico" loading="lazy"><span class="tag">Family</span></div><div class="pkg-b"><h3>Mexico</h3><p class="muted">Cancun / Riviera Maya</p><p class="dur">7 nights</p></div></article>
-      <article class="card pkg p5"><div class="pkg-img"><img src="images/pkg-europe.jpg" alt="Historic European riverfront at golden hour" loading="lazy"><span class="tag">Holiday</span></div><div class="pkg-b"><h3>Europe</h3><p class="muted">Multi-city</p><p class="dur">8–10 nights</p></div></article>
-      <article class="card pkg p6"><div class="pkg-img"><img src="images/pkg-hawaii.jpg" alt="Lush coastal cliffs and golden beach in Hawaii at sunset" loading="lazy"><span class="tag">Holiday / Honeymoon</span></div><div class="pkg-b"><h3>Las Vegas / Hawaii</h3><p class="muted">&nbsp;</p><p class="dur">4–6 nights</p></div></article>
+      <article class="card pkg p1"><div class="pkg-img"><img src="images/pkg-cuba.webp" alt="Vintage American cars parked by a palm-lined Cuban beach with turquoise sea" loading="lazy"><span class="tag">Holiday</span></div><div class="pkg-b"><h3>Cuba</h3><p class="muted">Varadero / Havana</p><p class="dur">Flexible stay</p></div></article>
+      <article class="card pkg p2"><div class="pkg-img"><img src="images/pkg-punta-cana.webp" alt="Punta Cana beach with leaning palm trees, white sand and turquoise water" loading="lazy"><span class="tag">Family / Holiday</span></div><div class="pkg-b"><h3>Punta Cana</h3><p class="muted">Dominican Republic</p><p class="dur">Flexible stay</p></div></article>
+      <article class="card pkg p6"><div class="pkg-img"><img src="images/pkg-hawaii.jpg" alt="Lush coastal cliffs and golden beach in Hawaii at sunset" loading="lazy"><span class="tag">Holiday / Honeymoon</span></div><div class="pkg-b"><h3>Hawaii</h3><p class="muted">USA</p><p class="dur">4–6 nights</p></div></article>
+      <article class="card pkg p5"><div class="pkg-img"><img src="images/pkg-vegas.webp" alt="The Las Vegas Strip at dusk with glowing resorts and light trails" loading="lazy"><span class="tag">Holiday</span></div><div class="pkg-b"><h3>Las Vegas</h3><p class="muted">Nevada, USA</p><p class="dur">4–6 nights</p></div></article>
+      <article class="card pkg p3"><div class="pkg-img"><img src="images/pkg-europe.jpg" alt="Historic European riverfront at golden hour" loading="lazy"><span class="tag">Holiday</span></div><div class="pkg-b"><h3>Europe</h3><p class="muted">Multi-city</p><p class="dur">8–10 nights</p></div></article>
+      <article class="card pkg p4"><div class="pkg-img"><img src="images/pkg-phuket.webp" alt="Phuket beach with a long-tail boat, limestone cliffs and emerald water at sunset" loading="lazy"><span class="tag">Holiday / Honeymoon</span></div><div class="pkg-b"><h3>Phuket</h3><p class="muted">Thailand</p><p class="dur">Flexible stay</p></div></article>
+      <article class="card pkg p1"><div class="pkg-img"><img src="images/pkg-dubai.jpg" alt="Dubai skyline with Burj Khalifa at dusk" loading="lazy"><span class="tag">Family Escape</span></div><div class="pkg-b"><h3>Dubai, UAE</h3><p class="muted">Sun &amp; city</p><p class="dur">6 nights</p></div></article>
     </div>
 
     <div class="split">
@@ -279,8 +270,14 @@
       <div class="card why"><b>7</b><p>Personalized, 7-days-a-week support</p></div>
     </div>
     <p class="partners-t">Trusted airline partners</p>
-    <ul class="airlines">
-      <li>British Airways</li><li>Air Canada</li><li>KLM</li><li>Etihad</li><li>Air India</li><li>PIA</li><li>Qatar Airways</li>
+    <ul class="airlines logos">
+      <li class="al al-ba"><img src="images/airlines/british-airways.svg" alt="British Airways" width="242" height="38" loading="lazy" decoding="async"></li>
+      <li class="al al-ac"><img src="images/airlines/air-canada.svg" alt="Air Canada" width="301" height="39" loading="lazy" decoding="async"></li>
+      <li class="al al-klm"><img src="images/airlines/klm.svg" alt="KLM" width="350" height="204" loading="lazy" decoding="async"></li>
+      <li class="al al-eti"><img src="images/airlines/etihad.svg" alt="Etihad Airways" width="310" height="110" loading="lazy" decoding="async"></li>
+      <li class="al al-ai"><img src="images/airlines/air-india.svg" alt="Air India" width="168" height="39" loading="lazy" decoding="async"></li>
+      <li class="al al-pia"><img src="images/airlines/pia.svg" alt="Pakistan International Airlines (PIA)" width="1079" height="358" loading="lazy" decoding="async"></li>
+      <li class="al al-qa"><img src="images/airlines/qatar-airways.svg" alt="Qatar Airways" width="100" height="35" loading="lazy" decoding="async"></li>
     </ul>
   </div>
 </section>
@@ -413,7 +410,7 @@
   </div>
 
   <div class="wrap">
-    <ul class="airlines small"><li>British Airways</li><li>Air Canada</li><li>KLM</li><li>Etihad</li><li>Air India</li><li>PIA</li><li>Qatar Airways</li></ul>
+    <ul class="airlines logos compact"><li class="al al-ba"><img src="images/airlines/british-airways.svg" alt="British Airways" width="242" height="38" loading="lazy" decoding="async"></li><li class="al al-ac"><img src="images/airlines/air-canada.svg" alt="Air Canada" width="301" height="39" loading="lazy" decoding="async"></li><li class="al al-klm"><img src="images/airlines/klm.svg" alt="KLM" width="350" height="204" loading="lazy" decoding="async"></li><li class="al al-eti"><img src="images/airlines/etihad.svg" alt="Etihad Airways" width="310" height="110" loading="lazy" decoding="async"></li><li class="al al-ai"><img src="images/airlines/air-india.svg" alt="Air India" width="168" height="39" loading="lazy" decoding="async"></li><li class="al al-pia"><img src="images/airlines/pia.svg" alt="Pakistan International Airlines (PIA)" width="1079" height="358" loading="lazy" decoding="async"></li><li class="al al-qa"><img src="images/airlines/qatar-airways.svg" alt="Qatar Airways" width="100" height="35" loading="lazy" decoding="async"></li></ul>
     <p class="copy">© 2026 Multi Culture Travel World. All rights reserved.</p>
   </div>
 </footer>
